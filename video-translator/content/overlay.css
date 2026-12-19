@@ -1,0 +1,4 @@
+/* 번역 자막을 보여 주는 동안 유튜브 원래 자막은 감춥니다(글자는 읽을 수 있게 투명하게만). */
+.vt-hide-yt-captions .ytp-caption-window-container {
+  opacity: 0 !important;
+}

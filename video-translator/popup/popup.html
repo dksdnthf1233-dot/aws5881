@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>영상 실시간 한국어 번역</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header>
+  <img src="../icons/icon32.png" alt="" width="22" height="22">
+  <h1>영상 실시간 한국어 번역</h1>
+</header>
+
+<section class="card">
+  <div class="row">
+    <div>
+      <h2>자막 번역</h2>
+      <p class="sub">영상의 외국어 자막을 한국어 자막으로 바꿔 보여 줘요</p>
+    </div>
+    <label class="switch"><input type="checkbox" id="enabled"><span></span></label>
+  </div>
+  <div id="subStatus" class="status">확인 중…</div>
+</section>
+
+<section class="card">
+  <div class="row">
+    <div>
+      <h2>음성 실시간 번역</h2>
+      <p class="sub">자막이 없는 영상도 말소리를 듣고 한국어로 번역해요</p>
+    </div>
+  </div>
+  <button id="speechBtn" class="primary" type="button">이 탭에서 음성 번역 시작</button>
+  <div id="speechStatus" class="status small"></div>
+</section>
+
+<section class="card">
+  <h2>표시</h2>
+  <label class="check"><input type="checkbox" id="showOriginal"> 원문도 함께 보기</label>
+  <label class="check"><input type="checkbox" id="autoCaptions"> 유튜브 자막(CC) 자동으로 켜기</label>
+  <label class="range">글자 크기
+    <input type="range" id="fontScale" min="0.7" max="1.6" step="0.05">
+    <output id="fontScaleOut"></output>
+  </label>
+</section>
+
+<section class="card">
+  <h2>번역 엔진</h2>
+  <label class="radio"><input type="radio" name="engine" value="google">
+    <span><b>구글 번역</b> · 무료, 키 없이 바로 사용</span></label>
+  <label class="radio"><input type="radio" name="engine" value="openai">
+    <span><b>OpenAI</b> · 앞뒤 문맥을 보고 더 자연스럽게 번역</span></label>
+
+  <label class="field">OpenAI API 키 <em>(음성 번역·OpenAI 엔진에 필요)</em>
+    <input type="password" id="apiKey" placeholder="sk-..." autocomplete="off" spellcheck="false">
+  </label>
+  <details>
+    <summary>고급 설정</summary>
+    <label class="field">번역 모델 <input type="text" id="chatModel" spellcheck="false"></label>
+    <label class="field">음성 인식 모델 <input type="text" id="sttModel" spellcheck="false"></label>
+    <label class="field">API 주소 <input type="text" id="apiBase" spellcheck="false"></label>
+  </details>
+  <p class="note">API 키는 이 컴퓨터의 브라우저에만 저장되고, 번역 요청을 보낼 때만 사용돼요.</p>
+</section>
+
+<script type="module" src="popup.js"></script>
+</body>
+</html>
